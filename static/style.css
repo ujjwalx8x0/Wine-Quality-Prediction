@@ -1,0 +1,62 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{
+  --ink:#17100f;--wine:#4a101d;--wine2:#681c2c;--gold:#c4a46a;--gold-light:#e3d0a7;
+  --cream:#f4efe6;--paper:#fbf8f2;--muted:#8d8178;--line:#ded4c5;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif}
+.page-wrap{max-width:1180px;margin:auto;padding:0 48px}
+.nav{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d8cdbd}
+.brand{font-family:'Cormorant Garamond',serif;font-size:31px;font-weight:600;letter-spacing:1.5px;color:var(--wine);text-decoration:none;text-transform:uppercase}
+.brand-icon{color:var(--gold);margin-right:10px}.brand span:last-child{color:var(--gold)}
+.nav-note{font-size:10px;color:#776a60;letter-spacing:2px;text-transform:uppercase}.nav-note span{color:var(--gold);font-size:15px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:42px;padding:78px 0 66px}
+.eyebrow{font-size:9px;letter-spacing:3px;font-weight:700;color:#92764b;display:flex;align-items:center;gap:11px;text-transform:uppercase}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--gold)}
+h1,h2,h3{font-family:'Cormorant Garamond',serif}
+h1{font-size:clamp(56px,7vw,88px);line-height:.91;letter-spacing:-1.5px;color:var(--wine);margin:25px 0}
+h1 em{color:#a17c47;font-weight:500}
+.hero-copy>p{font-size:13px;line-height:2;color:#766a61;max-width:430px}
+.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.hero-tags span{font-size:9px;padding:10px 14px;border:1px solid #d8c9b2;color:#715b3c;letter-spacing:1px;text-transform:uppercase}
+.hero-art{height:340px;position:relative;display:grid;place-items:center}
+.wine-circle{width:285px;height:285px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#6b2633,#270d14 72%);position:relative;display:grid;place-items:center;border:1px solid #b99a65;box-shadow:0 22px 60px #30131b25}
+.glass{height:210px;width:122px;position:relative;display:flex;align-items:center;flex-direction:column;z-index:2}
+.glass-bowl{height:125px;width:112px;border:1px solid #e6d6b4;border-radius:12px 12px 52px 52px;position:relative;overflow:hidden;background:linear-gradient(120deg,#ffffff25,#ffffff05);box-shadow:inset 8px 0 18px #ffffff12}
+.wine-liquid{position:absolute;bottom:0;height:69%;width:100%;background:linear-gradient(100deg,#3b0915,#761d31 55%,#310812);border-radius:0 0 48px 48px}
+.shine{position:absolute;left:17px;top:13px;width:5px;height:63px;border-radius:20px;background:#fff9;transform:rotate(5deg)}
+.glass-stem{height:60px;width:1px;background:#e6d6b4}.glass-foot{height:1px;width:65px;background:#e6d6b4}
+.grape{position:absolute;color:#b08c52;font-size:25px;text-shadow:9px 8px 0 #7e563b}.g1{left:35px;bottom:57px}.g2{right:37px;top:62px;font-size:17px}.g3{right:50px;bottom:43px;font-size:14px}
+.leaf{position:absolute;left:50px;top:43px;color:#b69b69;font-size:40px;transform:rotate(-30deg)}
+.spark{position:absolute;color:var(--gold);font-size:20px}.s1{top:12px;right:60px}.s2{bottom:25px;left:45px}
+.art-caption{position:absolute;bottom:0;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;color:#8b7555;letter-spacing:.5px}
+.workspace{background:var(--paper);border:1px solid #d9cebf;border-radius:2px;padding:42px 44px;box-shadow:0 22px 65px #281a1410}
+.section-heading{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px}
+.section-heading h2{font-size:39px;color:var(--wine);margin:8px 0 0;font-weight:500}
+.required{font-size:9px;color:#897b6d;letter-spacing:1.4px;text-transform:uppercase}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 19px}
+.form-grid label{font-size:11px;font-weight:600;color:#46332f;letter-spacing:.2px}
+.form-grid small{font-weight:400;color:#9b8c7d;margin-left:4px}
+input{display:block;width:100%;margin-top:9px;padding:14px 12px;border:1px solid #ded4c7;border-radius:0;background:#fffdf9;font:12px 'DM Sans',sans-serif;color:var(--wine);outline:none;transition:.2s}
+input:focus{border-color:#a98751;box-shadow:0 0 0 2px #c4a46a20}
+input::placeholder{color:#b9aea1}
+.submit-btn{margin-top:32px;width:100%;border:1px solid var(--gold);border-radius:0;padding:17px;background:var(--wine);color:#f8f1e5;font:600 10px 'DM Sans',sans-serif;letter-spacing:2px;text-transform:uppercase;cursor:pointer;transition:.25s}
+.submit-btn:hover{background:#260a12;transform:translateY(-1px)}.submit-btn span{font-size:17px;margin-left:12px;color:var(--gold-light)}
+.form-foot{text-align:center;color:#9b8e80;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:14px;margin:16px 0 0}
+.result{margin-top:30px;background:#f0e8dc;border:1px solid #d6c5a9;border-radius:0;padding:25px 28px}
+.result-top{display:flex;justify-content:space-between;color:#927348;font-size:8px;letter-spacing:2px;font-weight:700}
+.result-main{display:flex;align-items:center;gap:25px;margin:18px 0}
+.score{font:600 68px 'Cormorant Garamond',serif;color:var(--wine)}.score small{font:12px 'DM Sans',sans-serif;color:#9c8975}
+.result-emoji{font-size:20px}.result h3{font-size:29px;color:var(--wine);margin:2px 0}.result p{font-size:11px;color:#786b5f;margin:6px 0}
+.score-track{height:3px;background:#d9cbb7;overflow:hidden}.score-track div{height:100%;background:linear-gradient(90deg,#a47c45,#4a101d)}
+.disclaimer{font-size:9px!important;margin-top:14px!important}
+.error{margin-top:18px;padding:12px;background:#f3e5df;color:#8b2e38;font-size:11px}
+footer{text-align:center;padding:34px 0 40px;color:#8c7d6d;font-size:8px;letter-spacing:2.5px;text-transform:uppercase}
+footer span{color:var(--gold);margin:0 8px}
+@media(max-width:720px){
+ .page-wrap{padding:0 18px}.nav{height:72px}.nav-note{font-size:8px;letter-spacing:1px}
+ .hero{grid-template-columns:1fr;padding:48px 0 42px;gap:20px}.hero-art{height:290px}
+ .workspace{padding:27px 18px}.form-grid{grid-template-columns:repeat(2,1fr);gap:18px 12px}
+ .section-heading{align-items:start;gap:12px;flex-direction:column}.section-heading h2{font-size:32px}
+}
+@media(max-width:420px){.form-grid{grid-template-columns:1fr}.hero-tags{gap:6px}}

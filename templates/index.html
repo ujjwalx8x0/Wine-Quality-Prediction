@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wine Bloom | Quality Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-wrap">
+    <nav class="nav">
+      <a class="brand" href="/"><span class="brand-icon">✿</span> wine<span>bloom</span></a>
+      <span class="nav-note">THE ART OF WINE, MEASURED <span>♡</span></span>
+    </nav>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="dot"></span> THE PRIVATE WINE QUALITY JOURNAL</div>
+          <h1>An exquisite pour.<br><em>Measured to perfection.</em></h1>
+          <p>Explore the character of a wine through its chemistry. Enter its laboratory measurements and receive an intelligent quality estimate.</p>
+          <div class="hero-tags"><span>RANDOM FOREST INTELLIGENCE</span><span>A STUDY IN REFINEMENT</span></div>
+        </div>
+        <div class="hero-art" aria-label="Decorative wine illustration">
+          <div class="spark s1">✧</div><div class="spark s2">✦</div>
+          <div class="wine-circle">
+            <div class="glass">
+              <div class="glass-bowl"><div class="wine-liquid"></div><div class="shine"></div></div>
+              <div class="glass-stem"></div><div class="glass-foot"></div>
+            </div>
+            <div class="grape g1">●</div><div class="grape g2">●</div><div class="grape g3">●</div>
+            <div class="leaf">❧</div>
+          </div>
+          <div class="art-caption">THE SCIENCE OF A SUPERIOR POUR</div>
+        </div>
+      </section>
+
+      <section class="workspace">
+        <div class="section-heading">
+          <div><div class="eyebrow">THE TASTING NOTES</div><h2>The tasting dossier.</h2></div>
+          <span class="required">11 values · all required</span>
+        </div>
+
+        <form method="POST" class="wine-form">
+          <div class="form-grid">
+            <label>Fixed acidity <small>g/dm³</small><input name="fixed_acidity" type="number" step="any" min="0" placeholder="e.g. 7.4" required></label>
+            <label>Volatile acidity <small>g/dm³</small><input name="volatile_acidity" type="number" step="any" min="0" placeholder="e.g. 0.7" required></label>
+            <label>Citric acid <small>g/dm³</small><input name="citric_acid" type="number" step="any" min="0" placeholder="e.g. 0.0" required></label>
+            <label>Residual sugar <small>g/dm³</small><input name="residual_sugar" type="number" step="any" min="0" placeholder="e.g. 1.9" required></label>
+            <label>Chlorides <small>g/dm³</small><input name="chlorides" type="number" step="any" min="0" placeholder="e.g. 0.076" required></label>
+            <label>Free sulfur dioxide <small>mg/dm³</small><input name="free_sulfur_dioxide" type="number" step="any" min="0" placeholder="e.g. 11" required></label>
+            <label>Total sulfur dioxide <small>mg/dm³</small><input name="total_sulfur_dioxide" type="number" step="any" min="0" placeholder="e.g. 34" required></label>
+            <label>Density <small>g/cm³</small><input name="density" type="number" step="any" min="0" placeholder="e.g. 0.9978" required></label>
+            <label>pH <small>pH scale</small><input name="ph" type="number" step="any" min="0" max="14" placeholder="e.g. 3.51" required></label>
+            <label>Sulphates <small>g/dm³</small><input name="sulphates" type="number" step="any" min="0" placeholder="e.g. 0.56" required></label>
+            <label>Alcohol <small>% by volume</small><input name="alcohol" type="number" step="any" min="0" placeholder="e.g. 9.4" required></label>
+          </div>
+          <button class="submit-btn" type="submit">Discover the wine's quality <span>→</span></button>
+          <p class="form-foot">A considered blend of data science and oenological curiosity.</p>
+        </form>
+
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+        {% if prediction %}
+        <section class="result">
+          <div class="result-top"><span>YOUR WINE BLOOM REPORT</span><span>✧ JUST PREDICTED ✧</span></div>
+          <div class="result-main">
+            <div class="score">{{ prediction.score }}<small>/10</small></div>
+            <div><div class="result-emoji">{{ prediction.emoji }}</div><h3>{{ prediction.verdict }}</h3><p>{{ prediction.note }}</p></div>
+          </div>
+          <div class="score-track"><div style="width: {{ prediction.score * 10 }}%"></div></div>
+          <p class="disclaimer">An ML estimate based on physicochemical measurements — not a substitute for tasting or expert assessment.</p>
+        </section>
+        {% endif %}
+      </section>
+    </main>
+    <footer>WINE BLOOM <span>✿</span> AN EXERCISE IN ELEGANCE, PRECISION & DATA.</footer>
+  </div>
+</body>
+</html>
